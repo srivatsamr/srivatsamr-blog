@@ -23,7 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-i-saw-her",
+        },{id: "post-adaptive-pregnancy",
+        
+          title: "Adaptive Pregnancy",
+        
+        description: "A scientific approach to making pregnancy decisions",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/pregnancy-decision-flow/";
+          
+        },
+      },{id: "post-i-saw-her",
         
           title: "I SAW Her!",
         
