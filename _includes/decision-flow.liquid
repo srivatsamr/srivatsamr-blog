@@ -1,0 +1,230 @@
+{% comment %}
+  Decision flow: overview strip (planned vs actual) + expandable decision cards.
+  Usage: {% include decision-flow.liquid steps=site.data.pregnancy_decisions %}
+  Data format is documented at the top of _data/pregnancy_decisions.yml
+{% endcomment %}
+{% assign df_steps = include.steps %}
+{% assign df_brain_keys = 'benefits risks alternatives instincts nothing' | split: ' ' %}
+
+<div class="df" data-df>
+  <div class="df-legend" aria-hidden="true">
+    <span><i class="df-dot" data-kind="matched"></i> went as planned</span>
+    <span><i class="df-dot" data-kind="diverged"></i> diverged from the plan</span>
+    <span class="df-hint">Tap a step to read the reasoning</span>
+  </div>
+
+  <ol class="df-strip">
+    {% for s in df_steps %}
+      <li class="df-step" data-matched="{{ s.matched }}">
+        <div class="df-plan">
+          <span class="df-label">Planned</span>
+          <span>
+            {{- s.planned -}}
+            {%- if s.matched %}
+              <span aria-label="as planned">&#10003;</span>
+            {%- endif -%}
+          </span>
+        </div>
+        <a class="df-node" href="#df-{{ s.id }}" data-df-target="df-{{ s.id }}">
+          <span class="df-num">{{ forloop.index }}</span>
+          <span class="df-node-text">{{ s.realised | default: s.chosen }}</span>
+        </a>
+        <div class="df-alt">
+          <span>
+            {%- if s.alt_text %}{{ s.alt_text }}{% else %}instead of {{ s.rejected | downcase }}{% endif -%}
+          </span>
+          {% if s.also -%}
+            <span class="df-also">{{ s.also }}</span>
+          {%- endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ol>
+
+  <div class="df-toolbar">
+    <button type="button" class="df-toggle-all" data-df-toggle-all hidden>Expand all</button>
+  </div>
+
+  <div class="df-cards">
+    {% for s in df_steps %}
+      <details class="df-card" id="df-{{ s.id }}" data-matched="{{ s.matched }}">
+        <summary>
+          <span class="df-num">{{ forloop.index }}</span>
+          <span class="df-summary-text">
+            <span class="df-question">{{ s.question }}</span>
+            <span class="df-verdict">&rarr; {{ s.chosen }}</span>
+          </span>
+          <span class="df-chevron" aria-hidden="true"></span>
+        </summary>
+
+        <div class="df-body">
+          <div class="df-knew">
+            <span class="df-label">What we knew at that point</span>
+            <ul>
+              {% for k in s.knew %}
+                <li>{{ k }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div class="df-tipping">
+            <span class="df-label">What tipped the scale</span>
+            <p>{{ s.tipping }}</p>
+          </div>
+
+          <div class="df-tabs" role="tablist" aria-label="{{ s.question }}">
+            <button
+              type="button"
+              role="tab"
+              id="df-{{ s.id }}-tab-story"
+              aria-controls="df-{{ s.id }}-panel-story"
+              aria-selected="true"
+            >
+              The story
+            </button>
+            {% for key in df_brain_keys %}
+              {% assign text = s.brain[key] %}
+              {% if text %}
+                <button
+                  type="button"
+                  role="tab"
+                  id="df-{{ s.id }}-tab-{{ key }}"
+                  aria-controls="df-{{ s.id }}-panel-{{ key }}"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  {%- case key -%}
+                    {%- when 'benefits' -%}
+                      <b>B</b>enefits
+                    {%- when 'risks' -%}
+                      <b>R</b>isks
+                    {%- when 'alternatives' -%}
+                      <b>A</b>lternatives
+                    {%- when 'instincts' -%}
+                      <b>I</b>nstincts
+                    {%- when 'nothing' -%}
+                      <b>N</b>othing
+                  {%- endcase -%}
+                </button>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <div
+            class="df-panel"
+            role="tabpanel"
+            id="df-{{ s.id }}-panel-story"
+            aria-labelledby="df-{{ s.id }}-tab-story"
+          >
+            {{ s.story | markdownify }}
+          </div>
+          {% for key in df_brain_keys %}
+            {% assign text = s.brain[key] %}
+            {% if text %}
+              <div
+                class="df-panel"
+                role="tabpanel"
+                id="df-{{ s.id }}-panel-{{ key }}"
+                aria-labelledby="df-{{ s.id }}-tab-{{ key }}"
+                data-df-secondary
+              >
+                {{ text | markdownify }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+  (function () {
+    document.querySelectorAll('[data-df]:not([data-js])').forEach(init);
+    function init(root) {
+      root.setAttribute('data-js', '');
+
+      var cards = root.querySelectorAll('.df-card');
+
+      // Tabs
+      function select(tab) {
+        var list = tab.parentNode;
+        var body = list.parentNode;
+        list.querySelectorAll('[role="tab"]').forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+      }
+      root.querySelectorAll('.df-tabs').forEach(function (list) {
+        var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () {
+            select(tab);
+          });
+          tab.addEventListener('keydown', function (e) {
+            var next = null;
+            if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+            if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+            if (next) {
+              e.preventDefault();
+              next.focus();
+              select(next);
+            }
+          });
+        });
+        select(tabs[0]);
+      });
+
+      // Open a card by id (from strip click or URL hash)
+      function openCard(id, scroll) {
+        var card = document.getElementById(id);
+        if (!card || !card.classList.contains('df-card')) return false;
+        card.open = true;
+        if (scroll) {
+          var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          card.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+        }
+        return true;
+      }
+      root.querySelectorAll('[data-df-target]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          var id = a.getAttribute('data-df-target');
+          if (openCard(id, true)) {
+            e.preventDefault();
+            if (history.replaceState) history.replaceState(null, '', '#' + id);
+          }
+        });
+      });
+      if (location.hash) openCard(location.hash.slice(1), false);
+      window.addEventListener('hashchange', function () {
+        openCard(location.hash.slice(1), true);
+      });
+
+      // Expand / collapse all
+      var toggle = root.querySelector('[data-df-toggle-all]');
+      function refreshToggle() {
+        var allOpen = Array.prototype.every.call(cards, function (c) {
+          return c.open;
+        });
+        toggle.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      }
+      toggle.hidden = false;
+      toggle.addEventListener('click', function () {
+        var allOpen = Array.prototype.every.call(cards, function (c) {
+          return c.open;
+        });
+        cards.forEach(function (c) {
+          c.open = !allOpen;
+        });
+        refreshToggle();
+      });
+      cards.forEach(function (c) {
+        c.addEventListener('toggle', refreshToggle);
+      });
+      refreshToggle();
+    }
+  })();
+</script>

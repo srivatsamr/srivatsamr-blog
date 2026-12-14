@@ -1,0 +1,369 @@
+// Decision flow component (see _includes/decision-flow.liquid)
+// State is driven by attributes (aria-selected, [open], [hidden], data-*) rather than
+// JS-added classes, so PurgeCSS keeps every rule.
+
+.df {
+  --df-match: var(--global-tip-block);
+  --df-diverge: var(--global-warning-block);
+  --df-line: var(--global-divider-color);
+  --df-radius: 10px;
+  margin: 1.5rem 0 2rem;
+
+  .df-label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--global-text-color-light);
+    margin-bottom: 0.15rem;
+  }
+
+  .df-num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--global-theme-color);
+    color: var(--global-bg-color);
+  }
+
+  // ---- Legend ----
+  .df-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    margin-bottom: 0.75rem;
+
+    .df-hint {
+      margin-left: auto;
+    }
+  }
+
+  .df-dot {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    margin-right: 0.3rem;
+    &[data-kind="matched"] {
+      background: var(--df-match);
+    }
+    &[data-kind="diverged"] {
+      background: var(--df-diverge);
+    }
+  }
+
+  // ---- Overview strip ----
+  .df-strip {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    column-gap: 1.1rem;
+    row-gap: 0.4rem;
+  }
+
+  .df-step {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    margin: 0;
+    padding: 0;
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+
+  .df-plan {
+    padding: 0.4rem 0.55rem;
+    border: 1px dashed var(--df-line);
+    border-radius: var(--df-radius);
+    color: var(--global-text-color-light);
+    align-self: stretch;
+  }
+
+  .df-node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.65rem;
+    border-radius: var(--df-radius);
+    border: 2px solid var(--df-diverge);
+    background: var(--global-card-bg-color);
+    color: var(--global-text-color);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
+
+    .df-num {
+      background: var(--df-diverge);
+      color: #000;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-text-color);
+      text-decoration: none;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 2px;
+    }
+
+    // connector to the next step
+    &::after {
+      content: "";
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      width: 1.1rem;
+      height: 2px;
+      background: var(--df-line);
+    }
+  }
+
+  .df-step:last-child .df-node::after {
+    display: none;
+  }
+
+  .df-step[data-matched="true"] {
+    .df-node {
+      border-color: var(--df-match);
+      .df-num {
+        background: var(--df-match);
+      }
+    }
+  }
+
+  .df-alt {
+    color: var(--global-text-color-light);
+    font-size: 0.75rem;
+    padding: 0 0.2rem;
+    .df-also {
+      display: block;
+      margin-top: 0.2rem;
+      font-style: italic;
+    }
+  }
+
+  // ---- Toolbar ----
+  .df-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 1.2rem 0 0.4rem;
+  }
+  .df-toggle-all {
+    background: none;
+    border: none;
+    padding: 0.2rem 0;
+    font-size: 0.8rem;
+    color: var(--global-theme-color);
+    cursor: pointer;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  // ---- Cards ----
+  .df-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .df-card {
+    border: 1px solid var(--df-line);
+    border-left: 4px solid var(--df-diverge);
+    border-radius: var(--df-radius);
+    background: var(--global-card-bg-color);
+    scroll-margin-top: 5rem;
+
+    &[data-matched="true"] {
+      border-left-color: var(--df-match);
+      > summary .df-num {
+        background: var(--df-match);
+      }
+    }
+    > summary .df-num {
+      background: var(--df-diverge);
+      color: #000;
+    }
+
+    > summary {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+      list-style: none;
+      &::-webkit-details-marker {
+        display: none;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--global-theme-color);
+        outline-offset: -2px;
+        border-radius: var(--df-radius);
+      }
+    }
+
+    .df-summary-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .df-question {
+      display: block;
+      font-weight: 600;
+    }
+    .df-verdict {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--global-text-color-light);
+    }
+
+    .df-chevron {
+      flex: none;
+      width: 0.6rem;
+      height: 0.6rem;
+      border-right: 2px solid var(--global-text-color-light);
+      border-bottom: 2px solid var(--global-text-color-light);
+      transform: rotate(45deg);
+      transition: transform 0.15s ease;
+    }
+    &[open] > summary .df-chevron {
+      transform: rotate(-135deg);
+    }
+  }
+
+  .df-body {
+    padding: 0.2rem 1rem 1rem;
+    border-top: 1px solid var(--df-line);
+    margin-top: 0;
+    padding-top: 0.9rem;
+  }
+
+  .df-knew ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0.25rem 0 0.9rem;
+    padding: 0;
+    li {
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--df-line);
+      font-size: 0.8rem;
+      margin: 0;
+    }
+  }
+
+  .df-tipping {
+    margin-bottom: 1rem;
+    padding: 0.55rem 0.8rem;
+    border-left: 3px solid var(--global-theme-color);
+    background: var(--global-code-bg-color);
+    border-radius: 0 var(--df-radius) var(--df-radius) 0;
+    p {
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+
+  // ---- Tabs ----
+  .df-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    border-bottom: 1px solid var(--df-line);
+    margin-bottom: 0.8rem;
+
+    [role="tab"] {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.85rem;
+      color: var(--global-text-color-light);
+      cursor: pointer;
+      &:hover {
+        color: var(--global-text-color);
+      }
+      &[aria-selected="true"] {
+        color: var(--global-theme-color);
+        border-bottom-color: var(--global-theme-color);
+        font-weight: 600;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--global-theme-color);
+        outline-offset: -2px;
+      }
+      b {
+        font-size: 1.05em;
+      }
+    }
+  }
+
+  .df-panel {
+    p:last-child {
+      margin-bottom: 0;
+    }
+    &[hidden] {
+      display: none;
+    }
+  }
+  // Without JS, show every panel with a separator
+  &:not([data-js]) .df-panel[data-df-secondary] {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed var(--df-line);
+  }
+  &:not([data-js]) .df-tabs,
+  &:not([data-js]) .df-legend .df-hint {
+    display: none;
+  }
+
+  // ---- Small screens: strip becomes a vertical timeline ----
+  @media (max-width: 767px) {
+    .df-strip {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      row-gap: 1.1rem;
+    }
+    .df-step {
+      grid-row: auto;
+      grid-template-rows: none;
+      row-gap: 0.3rem;
+    }
+    .df-node::after {
+      display: none;
+    }
+    .df-legend .df-hint {
+      margin-left: 0;
+      flex-basis: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .df-node,
+    .df-chevron {
+      transition: none;
+    }
+    .df-node:hover {
+      transform: none;
+    }
+  }
+}

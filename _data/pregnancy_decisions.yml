@@ -1,0 +1,205 @@
+# Decision flow for _posts/2026-12-14-pregnancy-decision-flow.md
+# Rendered by _includes/decision-flow.liquid
+#
+# Per step:
+#   short / chosen / rejected : labels used in the overview strip
+#   planned                   : what we had planned at that step
+#   matched                   : true if what happened matched the plan
+#   also                      : optional extra line under the node
+#   realised / alt_text       : optional overrides for the strip node text and the line under it
+#                               (used when what happened differs from the decision, e.g. step 1)
+#   knew                      : "what we knew at that moment" chips
+#   tipping                   : the one-line factor that tipped the scale
+#   story                     : the narrative (markdown)
+#   brain                     : optional benefits/risks/alternatives/instincts/nothing (markdown)
+
+- id: mode
+  question: Natural birth or planned C-section?
+  chosen: Natural birth
+  rejected: A planned C-section
+  planned: Natural birth
+  matched: false
+  realised: Emergency C-section
+  alt_text: We chose natural birth
+  knew:
+    - Both options medically viable
+    - Her wish to experience labour
+  tipping: This was purely my wife's decision. She wanted to experience labour and deliver naturally.
+  story: |-
+    When both were viable options, this decision was purely my wife's. She wanted
+    to experience labour and deliver naturally, so all along we wanted to make that
+    a priority. Added to her preference was the advantage that recovery after a
+    natural birth is faster and there are no risks associated with major abdominal
+    surgery. So natural birth it was.
+  brain:
+    benefits: Faster recovery, and none of the risks of a major abdominal surgery.
+    alternatives: A planned C-section.
+    instincts: Her call, and a clear one. She wanted to experience labour.
+
+- id: place
+  question: Home birth or hospital birth?
+  chosen: Hospital birth
+  rejected: Home birth
+  planned: Hospital birth
+  matched: true
+  knew:
+    - Low-risk pregnancy
+    - Home birth suggested at 34 weeks, as she was a perfect candidate
+  tipping: We had always planned a hospital birth, wanting medical help close by if needed.
+  story: |-
+    We had always planned a hospital birth, as we wanted assistance close by if
+    needed. Before the 34th week midwife appointment, a home birth was suggested:
+    we were told my wife was a perfect candidate, as it was a low-risk pregnancy.
+    There was nothing to worry about. Research shows that labour progresses faster in comfortable
+    environments like home, as it encourages oxytocin production, whereas
+    travelling to and being in a hospital might trigger adrenaline, which inhibits
+    labour. But we were scared by the thought of not having immediate access to
+    medical help if needed. So we stayed with our plan of a hospital birth.
+  brain:
+    benefits: "**Home birth:** labour progresses faster in a comfortable environment, because it encourages oxytocin production."
+    risks: "**Home birth:** no immediate access to medical help. **Hospital:** the travel and the setting might trigger adrenaline, which inhibits labour."
+    instincts: We had always wanted assistance close by, and were scared of not having immediate medical help.
+
+- id: sweep
+  question: Membrane sweep or no sweep?
+  chosen: No sweep
+  rejected: Membrane sweep
+  planned: Labour starts on its own
+  matched: false
+  also: Induction booked for 39 weeks
+  knew:
+    - Baby measuring large on two scans
+    - Borderline gestational diabetes
+    - 95th percentile on the growth scan
+    - Growth scans have a 10-15% error
+    - Induction already booked, days away
+  tipping: A sweep at 39 weeks has only a 2-5% chance of working, every internal examination adds infection risk, and induction was only days away anyway.
+  story: |-
+    The two scans after the 34th week showed a baby larger than the gestational
+    age. The first thing they did was test my wife's blood sugar to check for
+    gestational diabetes. The result came back positive, albeit just on the
+    border. That prompted diet control and an additional ultrasound to measure the
+    baby's growth, which put him in the 95th percentile.
+
+    Research shows that large babies have a higher risk of shoulder dystocia (the
+    shoulder getting stuck in the pelvis during birth, which can end in nerve
+    damage, a broken collarbone or other issues). So we were offered labour
+    induction in the 39th week, so that the baby would be delivered before the due
+    date, or a planned C-section. We were very keen on a natural delivery, so we
+    opted for the former. Babies put on a couple of hundred grams every week, and
+    while the growth scan is known to have a 10-15% error, the error could be on the
+    positive end, which would make the delivery complicated.
+
+    At the last midwife appointment they offered a membrane sweep, in the hope that
+    it would release prostaglandin and kick-start labour. A sweep is not a
+    deterministic procedure. Women who go into labour after a sweep might have gone
+    into labour anyway, and a sweep at 39 weeks has only a 2-5% chance of inducing
+    labour. We were scheduled to go into hospital for induction in a couple of
+    days, and each internal examination adds infection risk. So we decided against
+    it and waited for the induction.
+  brain:
+    benefits: Might release prostaglandin and kick-start labour, but at 39 weeks only a 2-5% chance of doing so. Labour that follows a sweep might have started anyway.
+    risks: Each internal examination adds infection risk.
+    alternatives: Induction in hospital, already scheduled for a couple of days later. Earlier in the chain, the other option was a planned C-section because of the baby's size.
+    nothing: Wait for the induction. We could revisit it, since the hospital visit was only days away.
+
+- id: pain
+  question: Entonox, morphine or epidural?
+  chosen: Epidural
+  rejected: Morphine
+  planned: As little medication as possible
+  matched: false
+  also: Entonox for procedures only, TENS for early labour
+  knew:
+    - Waters broken twice, the first attempt didn't work
+    - Oxytocin drip increased to 8 ml/hour
+    - Baby's head pushing at an angle, irritating the cervix (learnt after the birth)
+    - Anaesthetist busy with emergencies, a 3.5 hour wait
+  tipping: The labour was already heavily medicalised, the pain had become unbearable, and morphine crosses the placenta. She held out as long as she could.
+  story: |-
+    The next biggest decision was the choice of pain relief. We wanted as little
+    medication as possible. Had labour started naturally, she might have managed
+    the pain with minimal assistance. But the induction and the breaking of waters
+    (twice, as the first attempt didn't work properly) made her pain severe. After
+    the delivery we were told that, because of the baby's size, his head was not
+    properly positioned to exit the pelvis. It was pushing at an angle that
+    irritated the cervix and caused inflammation.
+
+    She used Entonox only during the induction procedures and the breaking of
+    waters, and after the second time it was not much help. We had a TENS machine,
+    which helped her through the early phase of the oxytocin drip by distracting her
+    from the pain. But once the oxytocin was increased to 8 ml/hour, it was
+    unbearable.
+
+    The midwives reminded us of the epidural option. My wife really wanted to
+    experience labour pain, so she delayed it as much as she could. But after some
+    point I tried to convince her to take it. The labour was already heavily
+    medicalised and nothing like a natural one. I could see her contractions get
+    ever stronger on the monitor as they increased the oxytocin. There was no point
+    in choosing another drug-based option like morphine, which passes through the
+    placenta and has post-birth side effects for both mother and baby. She couldn't
+    tolerate it beyond a point and opted for the epidural.
+
+    On a side note, this was at 8pm, and it took three and a half hours for the
+    anaesthetist, who was busy with multiple emergencies and epidural requests, to
+    get to her. I can't begin to explain her pain in those three hours. The only way
+    she could manage it was by staying mobile, leaning against me, breathing through
+    it and controlling the TENS machine. It was a horrible few hours. The
+    anaesthetist came around 11:30pm and administered the epidural, which allowed
+    her to relax and lie on the bed.
+  brain:
+    benefits: "**Entonox:** used only for the induction procedures. **TENS:** distraction during the early oxytocin phase. **Epidural:** let her relax and lie down."
+    risks: "**Morphine:** passes through the placenta and has post-birth side effects on both mother and baby."
+    alternatives: Entonox, TENS, morphine, epidural.
+    instincts: She really wanted to experience the labour pain, so she delayed the epidural as long as she could.
+
+- id: delivery
+  question: Wait for labour or emergency C-section?
+  chosen: Emergency C-section
+  rejected: Waiting for labour
+  planned: Natural delivery
+  matched: false
+  knew:
+    - Raised heart rate
+    - White blood cell count up, infection markers
+    - Cervix had not dilated as hoped
+    - Blood sugar climbing, insulin needed
+    - Natural delivery estimated at 10+ hours
+  tipping: The infection could pass to the baby the longer we waited, and with a large baby and slow dilation an emergency C-section looked increasingly likely anyway.
+  story: |-
+    The midwife noticed her heart rate had risen enough to be concerned. They ran a
+    blood test and found her white blood cell count had increased, with infection
+    markers. The baby was stable, but this was a concern. Once all the results were
+    available, the consultant approached her. She was an amazing lady and explained
+    the situation very clearly. The last cervix examination showed it hadn't
+    dilated as much as they had hoped, despite all the oxytocin and labour she had
+    been through.
+
+    We had two options. The first was to wait for a natural delivery, which would
+    take more than 10 hours by their estimate. Meanwhile she would need IV
+    antibiotics and insulin to control her sugar levels, which were also going high.
+    That would mean four cannulas in total. She already had two, for oxytocin and
+    blood collection, and a third for insulin. Antibiotics would be the fourth. The
+    second option was an emergency C-section, with the typical risks of major
+    abdominal surgery.
+
+    My wife was in no state to make the decision. I knew she would have preferred a
+    natural delivery, but I wanted her to understand the stakes. I asked the doctor
+    whether the infection posed any danger to the baby. She said that the longer we
+    waited for dilation, the more chance the infection could pass to the baby.
+    Moreover, given the large baby and slow dilation, she might well end up with an
+    emergency C-section later anyway (they would check after four hours).
+
+    That tipped it for me. I didn't want her to suffer more. The whole experience
+    was the opposite of what we had hoped for. It was fully medicalised, and the
+    conditional probability of an emergency C-section kept increasing. I told my
+    wife she had done all she could. I was so proud of her for going through pain to
+    a level where the midwives themselves were surprised she hadn't taken the
+    epidural sooner. I didn't want her to be so tired from labour that she couldn't
+    properly hold her child, or to feel exhausted and numb after the pregnancy. So
+    we consented to the C-section, and she delivered the baby within the next hour.
+  brain:
+    benefits: "**C-section:** ends her suffering and the delivery follows within the hour, so she isn't too exhausted to hold her baby."
+    risks: "**Waiting:** the infection could pass to the baby, and an emergency C-section might still follow. **C-section:** the usual risks of major abdominal surgery."
+    alternatives: "Wait for natural delivery (10+ hours) with IV antibiotics and insulin, and re-check after four hours."
+    instincts: I knew she would have preferred natural delivery, but I didn't want her to suffer more.
