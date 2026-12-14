@@ -23,7 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-condition-number-intuitive-notes",
+        },{id: "post-i-saw-her",
+        
+          title: "I SAW Her!",
+        
+        description: "Reflecting on the pregnancy journey",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/pregnancy-journey/";
+          
+        },
+      },{id: "post-condition-number-intuitive-notes",
         
           title: "Condition Number: Intuitive notes",
         
